@@ -122,8 +122,6 @@ The training data is [SolvrenAI/class1-router-synthetic](https://huggingface.co/
 | Max sequence length | 512 |
 | Gradient checkpointing | on |
 | Seed | 42 |
-| Hardware | MacBook Pro (Apple M5, 16 GB unified memory), shared with other local workloads |
-| Wall-clock | 110 s |
 
 The per-step train/val loss in [`local/metrics/train_loss.json`](https://github.com/solvren-ai/class1-router/blob/main/local/metrics/train_loss.json) comes from a same-config re-run (seed 42), not the original run, which logged loss only to the terminal.
 
@@ -195,7 +193,7 @@ Per-class F1 for the fused model:
   the template set, measured back to back. That is the expected direction once the separate LoRA
   matmuls are gone, but it is one measurement on a noisy machine.
 - **Latency figures are approximate.** They are single-request mlx-lm Python API calls on a
-  shared 16 GB M5 MacBook Pro that was running other ML jobs at the same time, so tail latency
+  shared machine that was running other ML jobs at the same time, so tail latency
   (p90/p99) is noisy and some rows ran under heavier load than others. Compare p50 values within one run, and re-measure on
   your own hardware.
 

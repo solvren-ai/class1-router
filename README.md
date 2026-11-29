@@ -338,7 +338,7 @@ uv run python run.py data                # dataset -> data/router/, data/mlx/ (s
 
 # Local (Mac, no AWS). local/ holds the published adapters/, merged/ and metrics/, so these
 # refuse to write there: pass --out DIR for a new run, or --force to replace the published run.
-uv run python run.py train --local --out runs/1  # LoRA -> runs/1/adapters/ (~2 min on an M5)
+uv run python run.py train --local --out runs/1  # LoRA -> runs/1/adapters/
 uv run python run.py fuse --local --out runs/1   # adapter merged into runs/1/merged/
 uv run python run.py eval --local --out runs/1   # 6 models x 2 test sets -> runs/1/metrics/ (~20 min)
 uv run python run.py all --local --out runs/1    # data -> train -> fuse -> eval -> table
@@ -377,7 +377,7 @@ Shared flags:
 
 | Flag | Default | Meaning |
 | --- | --- | --- |
-| `--local` | off | run on this Mac with MLX instead of AWS |
+| `--local` | off | run locally with MLX instead of AWS |
 | `--dry-run` | off | cloud only: print each boto3 request (secrets redacted), return canned responses, block all network |
 | `--model` | `mlx-community/Qwen3-0.6B-bf16` local, `qwen3-0.6b` cloud | MLX repo id locally; `backend/app/catalog.py` id in the cloud |
 | `--region` | `us-east-1` | AWS region for the cloud path |
@@ -385,7 +385,7 @@ Shared flags:
 | `--iters`, `--limit`, `--out` | `400`, all rows, `local/` | smoke runs: LoRA iterations, eval rows, and a separate output dir so the real artifacts aren't overwritten |
 | `--force` | off | local: let `train`/`fuse`/`eval` replace the published `local/adapters/`, `merged/` and `metrics/` |
 
-A smoke test of the whole local chain takes about 2 minutes:
+A smoke test of the whole local chain:
 
 ```bash
 uv run python run.py all --local --iters 20 --limit 16 --out /tmp/class1-smoke
@@ -445,8 +445,8 @@ This is the same methodology rule `backend/app/split.py` enforces for the hosted
 
 ### Reference result
 
-Qwen3-0.6B (Apache-2.0) with LoRA on a MacBook Pro (Apple M5, 16 GB): 1,024 training rows, 400
-iterations, 110 seconds of training, then fused. Greedy decoding throughout. `template` is the 256 held-out
+Qwen3-0.6B (Apache-2.0) with LoRA via MLX: 1,024 training rows, 400
+iterations, then fused. Greedy decoding throughout. `template` is the 256 held-out
 generator rows. `handwritten` is 50 hand-written requests in a different style.
 
 | Model | template acc | handwritten acc | p50 ms (template) |

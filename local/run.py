@@ -2,7 +2,7 @@
 """One entry point for the Class 1 Decider router: local (MLX) or cloud (SageMaker).
 
     uv run python run.py data                     # dataset (same in both modes)
-    uv run python run.py train --local            # mlx-lm LoRA on this Mac
+    uv run python run.py train --local            # mlx-lm LoRA, locally
     uv run python run.py train                    # SageMaker job, LLaMA-Factory image
     uv run python run.py fuse --local             # merge adapter -> merged/
     uv run python run.py eval --local             # MLX eval matrix -> metrics/
@@ -46,7 +46,7 @@ STEPS = ["data", "train", "fuse", "eval", "table", "publish", "all"]
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     shared = argparse.ArgumentParser(add_help=False)
-    shared.add_argument("--local", action="store_true", help="run on this Mac with MLX")
+    shared.add_argument("--local", action="store_true", help="run locally with MLX")
     shared.add_argument("--dry-run", action="store_true",
                         help="cloud only: print every AWS request, send nothing")
     shared.add_argument("--model", default=None,
